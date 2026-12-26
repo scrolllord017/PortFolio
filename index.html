@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Archit Saxena — Full-stack developer</title>
+  <meta name="description" content="Explore web apps, developer tools and interactive projects by Archit Saxena, a full-stack developer based in Lucknow, India.">
+  <meta name="theme-color" content="#eef8ff">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/dm-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/sky.webp" as="image">
+  <script>try{if(localStorage.getItem('archit.sky')==='night')document.documentElement.dataset.sky='night'}catch{}</script>
+  <script>
+    try {
+      const home = !location.hash || location.hash === '#home';
+      if (home && !sessionStorage.getItem('archit.welcome') &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sessionStorage.setItem('archit.welcome', 'seen');
+        document.documentElement.classList.add('welcome');
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
+  <script src="portfolio.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="as" viewBox="0 0 76 52">
+    <path id="signature" pathLength="1" d="M4 44C12 31 26 11 35 6C33 14 23 34 25 45M4 35Q22 28 35 26M67 9C65 2 46 12 41 18C35 25 56 23 57 29C58 36 36 45 34 39Q33 37 37 35" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke="currentColor"/>
+    <circle cx="66.5" cy="39.7" r="4.2" fill="var(--blue)"/>
+  </symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 0v6h6M8 12h7m-7 4h5"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8C5.7.8.6 5.9.6 12.2c0 5.04 3.27 9.32 7.8 10.83.57.1.78-.25.78-.55v-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.07-.7.07-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.52-2.53-.29-5.19-1.27-5.19-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.71 0c2.18-1.48 3.13-1.17 3.13-1.17.63 1.58.24 2.74.12 3.03.73.8 1.17 1.82 1.17 3.07 0 4.38-2.67 5.34-5.21 5.63.41.36.78 1.05.78 2.12v3.11c0 .3.21.66.78.55a11.4 11.4 0 0 0 7.8-10.83C23.4 5.9 18.3.8 12 .8Z"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M20.4 1.5H3.6a2 2 0 0 0-2.1 2.1v16.8a2 2 0 0 0 2.1 2.1h16.8a2 2 0 0 0 2.1-2.1V3.6a2 2 0 0 0-2.1-2.1ZM8 19.3H4.8V9.4H8V19.3ZM6.4 8.1a1.84 1.84 0 1 1 .01-3.68 1.84 1.84 0 0 1-.01 3.68Zm12.95 11.2h-3.1v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9H9.7V9.4h2.98v1.35h.04a3.25 3.25 0 0 1 2.93-1.6c3.14 0 3.7 2.06 3.7 4.76v5.39Z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 7.7 6a2 2 0 0 0 2.6 0L21 6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 5v16c-2-3-6-3-10-3V3c4 0 8 0 10 2 2-2 6-2 10-2v15c-4 0-8 0-10 3Z"/></symbol>
+</svg>
+<div class="intro" aria-hidden="true">
+  <svg viewBox="0 0 76 52">
+    <use href="#signature"/>
+    <circle cx="66.5" cy="39.7" r="4.2" fill="var(--blue)"/>
+  </svg>
+</div>
+<a href="#content" class="skip">Skip to content</a>
+<header id="top">
+  <div class="bar wide">
+    <a class="logo" href="#home" aria-label="Archit Saxena, home"><svg aria-hidden="true"><use href="#as"/></svg></a>
+    <nav id="navigation" aria-label="Main">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <button class="glass sound" id="sound" aria-pressed="false" aria-label="Play music">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="sound-label">Sound off</span>
+      </button>
+      <button id="theme" class="glass round" aria-label="Switch to night" title="Switch to night"><svg class="icon"><use href="#moon"/></svg></button>
+      <button class="glass round burger" aria-label="Open menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="content">
+<section class="hero" id="home" aria-labelledby="name">
+  <div class="sky" aria-hidden="true">
+    <div class="scene">
+      <div class="artwork">
+        <div class="day">
+          <img src="assets/sky.webp" width="1774" height="887" fetchpriority="high" alt="">
+          <i class="wind"></i><i class="breeze"></i>
+        </div>
+        <div class="night">
+          <img src="assets/night.webp" width="1774" height="887" alt="">
+          <i class="wind"></i><i class="breeze"></i>
+        </div>
+        <div class="clear-air"><i></i><i></i><i></i></div>
+      </div>
+      <div class="flock"></div>
+    </div>
+    <div class="meteors"><i></i><i></i><i></i></div>
+    <div class="veil"></div><div class="dust"></div>
+  </div>
+  <div class="wide main-frame">
+    <div class="introduction">
+      <div class="script hello">Hey, I’m<svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><path d="M4 17 8 3M13 21 26 10M17 30l12-2" stroke="currentColor" stroke-linecap="round" stroke-width="3.2" fill="none"/></svg></div>
+      <h1 id="name">Archit<br>Saxena<span>.</span></h1>
+      <p class="dek"><strong>Full-stack developer</strong> in Lucknow, India.<br class="wide-break"> I build web apps with React and Node.js.</p>
+      <div class="actions">
+        <a class="btn solid" href="#work"><svg class="icon"><use href="#grid"/></svg>View work</a>
+        <a class="btn outline" href="assets/Archit-Saxena-Resume.pdf" target="_blank" rel="noopener" aria-label="Open résumé PDF in a new tab"><svg class="icon"><use href="#doc"/></svg>Résumé</a>
+      </div>
+    </div>
+    <div class="social">
+      <a href="https://github.com/scrolllord017" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#git"/></svg></a>
+      <a href="https://www.linkedin.com/in/archit-saxena-ba81" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#linkedin"/></svg></a>
+      <a href="mailto:architsaxena416@gmail.com" aria-label="Email Archit" title="Email Archit"><svg class="icon"><use href="#mail"/></svg></a>
+      <div class="availability">Available for work</div>
+    </div>
+  </div>
+</section>
+<section id="work" class="section wide" aria-labelledby="work-title">
+  <h2 id="work-title">Selected work<span>.</span></h2>
+  <div class="projects">
+    <button class="project" data-project="repo" aria-label="Explore RepoPulse" aria-haspopup="dialog">
+      <span class="art repo-art" aria-hidden="true">
+        <span class="mini-dash">
+          <span class="dash-title"><svg class="icon"><use href="#git"/></svg>RepoPulse</span>
+          <span class="dash-head">Commit activity</span>
+          <span class="mini-chart"></span>
+          <span class="chart-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></span>
+        </span>
+      </span>
+      <span class="title-row"><b>RepoPulse</b><span class="expand"></span></span>
+      <span class="summary">GitHub repository analytics</span>
+    </button>
+    <button class="project" data-project="study" aria-label="Explore StudyBuddy" aria-haspopup="dialog">
+      <span class="art study-art" aria-hidden="true">
+        <span class="paper"><svg class="icon"><use href="#book"/></svg><b>StudyBuddy</b><span>My library</span><i></i><i></i><i></i></span>
+      </span>
+      <span class="title-row"><b>StudyBuddy</b><span class="expand"></span></span>
+      <span class="summary">Shared study library</span>
+    </button>
+    <button class="project" data-project="calc" aria-label="Explore CalCeesIt" aria-haspopup="dialog">
+      <span class="art calc-art" aria-hidden="true">
+        <span class="mini-calc"><span>24 × 7</span><strong>168</strong><span class="keys"></span></span>
+      </span>
+      <span class="title-row"><b>CalCeesIt</b><span class="expand"></span></span>
+      <span class="summary">Responsive web calculator</span>
+    </button>
+  </div>
+</section>
+<section id="about" class="section wide" aria-labelledby="about-title">
+  <div class="desk" role="group" aria-label="Explore my desk">
+    <img loading="lazy" src="assets/desk.webp" width="1200" height="960" alt="Illustration of a sunny desk by an open window.">
+    <div class="discover" hidden>
+      <span class="desk-hint">Explore my desk</span>
+      <button class="pin laptop" aria-label="Laptop" aria-controls="desk-note" aria-expanded="false"
+        data-note="I used React and Express to bring commits and pull requests together in RepoPulse."><span></span></button>
+      <button class="pin headphones" aria-label="Headphones" aria-controls="desk-note" aria-expanded="false"
+        data-note="I sing with The Swaranjali. My kind of jam is vocals, an acoustic guitar and a clapbox."><span></span></button>
+      <button class="pin volleyball" aria-label="Volleyball" aria-controls="desk-note" aria-expanded="false"
+        data-note="I play defense. My team won the 2025 Volleyball Premier League."><span></span></button>
+      <div class="desk-note" id="desk-note" hidden>
+        <p></p>
+        <button class="round" aria-label="Close desk note"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+      </div>
+      <span class="announcement" role="status"></span>
+    </div>
+  </div>
+  <div class="story">
+    <h2 id="about-title">About me<span>.</span></h2>
+    <p>I’m Archit, a computer science student at the Institute of Engineering and Technology, Lucknow. I like building tools for problems I run into as a student and developer.</p>
+    <p>That’s where StudyBuddy and RepoPulse started. One brings class notes together. The other puts a repository’s recent activity in a single view.</p>
+    <p>Outside of coding, I sing with The Swaranjali, my college music club, and play defense on the volleyball court.</p>
+    <div class="skills" aria-label="Technologies"><span>JavaScript</span><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Tailwind CSS</span></div>
+  </div>
+</section>
+<section id="contact" aria-labelledby="contact-title">
+  <div class="wide">
+    <div class="availability">Available for freelance work</div>
+    <h2 id="contact-title">Let’s talk<span>.</span></h2>
+    <p>Have a project in mind? Tell me what you’re building.</p>
+    <div class="email-group">
+      <a href="mailto:architsaxena416@gmail.com">architsaxena416@gmail.com</a>
+      <button class="round copy" aria-label="Copy email address" title="Copy email address"><svg class="icon"><use href="#copy"/></svg></button>
+    </div>
+    <footer>
+      <a class="logo" href="#home" aria-label="Back to top"><svg aria-hidden="true"><use href="#as"/></svg></a>
+      <span class="time">Lucknow, India <time></time></span>
+      <div><a href="https://github.com/scrolllord017" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/archit-saxena-ba81" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="#home">Back to top</a></div>
+    </footer>
+  </div>
+</section>
+</main>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="detail-body">
+    <div class="detail-head"><h2 id="detail-title"></h2><button class="round close" aria-label="Close project" autofocus><svg class="icon"><use href="#x"/></svg></button></div>
+    <div id="sandbox"></div>
+    <p id="project-desc"></p>
+    <div class="skills" id="project-stack"></div>
+    <div class="actions"><a id="live" class="btn solid" target="_blank" rel="noopener noreferrer">Live demo</a><a id="repo" class="btn outline" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#git"/></svg>Source code</a></div>
+  </div>
+</dialog>
+<div class="toast" role="status"></div>
+<audio id="music" preload="none" loop src="assets/dandelions.mp3"></audio>
+</body>
+</html>

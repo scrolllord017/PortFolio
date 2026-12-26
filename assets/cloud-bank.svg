@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="210 0 420 315" preserveAspectRatio="none">
+  <defs>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5.5"/>
+    </filter>
+  </defs>
+  <!-- Only the open sky left of the portrait, with a soft margin at the hair and bag. -->
+  <path filter="url(#soft)" fill="white" d="
+    M233 185 Q247 113 363 112 L438 106 Q449 54 489 34
+    Q559 10 586 53 L575 69 Q522 90 486 119
+    L466 176 Q463 201 436 229 L420 277
+    Q399 300 351 296 L266 293 Q222 270 233 185 Z"/>
+</svg>

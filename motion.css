@@ -1,0 +1,167 @@
+/* Draw the same signature used in the header. The page is interactive throughout. */
+.intro{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .welcome .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:20;pointer-events:none;
+    background:radial-gradient(ellipse at 28% 70%,var(--paper),var(--tint));animation:unveil .36s .67s both ease-in}
+  .intro svg{width:clamp(96px,10vw,148px);overflow:visible}
+  .intro use{stroke-dasharray:1;animation:sign .56s cubic-bezier(.49,.06,.28,.99) both}
+  .intro circle{transform-box:fill-box;transform-origin:center;animation:dot .23s .48s cubic-bezier(.15,.9,.35,1.55) both}
+}
+@keyframes sign{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes dot{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes unveil{to{visibility:hidden;opacity:0}}
+
+/* Keep the art, the cloud masks and the open sky in one coordinate system. */
+.scene{container-type:size;overflow:hidden}
+.artwork,.day,.night,.clear-air,.flock,.meteors{position:absolute;inset:0}
+.scene img{object-position:var(--focus-x) var(--focus-y);object-fit:cover}
+.day{--image:url(assets/sky.webp)}
+.night{--image:url(assets/night.webp)}
+.clear-air,.flock,.wind,.breeze{display:none}
+@supports (width:1cqw) and (mask-image:linear-gradient(black,transparent)){
+  @media (prefers-reduced-motion:no-preference){
+    .artwork{
+      inset:var(--focus-y) auto auto var(--focus-x);
+      translate:calc(-1 * var(--focus-x)) calc(-1 * var(--focus-y));
+      width:max(100cqw,200cqh);aspect-ratio:2/1;
+    }
+    .in-flight .clear-air,.in-flight .flock,.wind,.breeze{display:block}
+  }
+}
+/* Two winds at different depths, clipped to leave the figure and the contrail still. */
+.wind,.breeze{position:absolute;overflow:hidden}
+.wind{top:0;left:25%;width:50%;height:75%;mask:url(assets/cloud-bank.svg) center/100% 100% no-repeat}
+.breeze{right:0;top:25%;width:25%;height:50%;
+  mask-image:radial-gradient(ellipse 46% 39% at 83% 51%,black 53%,transparent 96%)}
+.wind:after,.breeze:after{content:"";position:absolute;inset:0;background-image:var(--image);background-repeat:no-repeat}
+.wind:after{background-size:200% 133.33333%;background-position:center top;animation:drift 14s -4s ease-in-out alternate infinite}
+.breeze:after{background-size:400% 200%;background-position:right center;animation:rise 12s -7s ease-in-out alternate infinite}
+@keyframes drift{from{transform:translate(0)}to{transform:translate(3.2%,-1.1%)}}
+@keyframes rise{from{transform:translate(0)}to{transform:translate(3.9%,-1.5%)}}
+
+/* Feather small sky gradients over the three printed birds when the moving flock is present. */
+.clear-air i{position:absolute;translate:-50% -50%;mask-image:radial-gradient(ellipse closest-side,black 66%,transparent 98%)}
+.clear-air i:after{content:"";position:absolute;inset:-1px;background:#010e2b;opacity:0;transition:opacity .7s}
+.clear-air i:first-child{left:44.14%;top:13.05%;width:5.8%;height:9.8%;background:linear-gradient(45deg,#78c4fd,#47a9fb)}
+.clear-air i:nth-child(2){left:40.15%;top:20.65%;width:4%;height:7.6%;background:linear-gradient(45deg,#98d0fc,#6fbefc)}
+.clear-air i:nth-child(3){left:47.75%;top:19.55%;width:3.9%;height:6.6%;background:linear-gradient(35deg,#69bbfc,#4cacfc)}
+.clear-air i:nth-child(3):after{background:#010f30}
+[data-sky=night] .clear-air i:after{opacity:1}
+
+/* The flock glides as a group, with a different bank and wingbeat for each swallow. */
+.flock{--span:clamp(32px,3.12cqw,62px);--flight:16s;--delay:-8s;--plumage:#142b43;--rim:#36506b;
+  color:var(--plumage);transition:color .7s;animation:cross-sky var(--flight) var(--delay) linear infinite}
+[data-sky=night] .flock{--plumage:#07152e;--rim:#92bafa}
+.swallow{position:absolute;top:0;left:0;width:var(--span);overflow:visible;animation:bank 4.4s ease-in-out infinite alternate}
+.swallow:nth-child(2){width:calc(.64 * var(--span));left:calc(-1.4 * var(--span));top:calc(1.25 * var(--span));animation-duration:3.8s;animation-delay:-3s}
+.swallow:nth-child(3){width:calc(.51 * var(--span));left:calc(1.32 * var(--span));top:var(--span);animation-duration:5.2s;animation-delay:-2s}
+.swallow path{fill:currentColor;stroke:var(--rim);stroke-width:.75;stroke-linejoin:round;transition:stroke .7s}
+.swallow .belly{fill:#f6f9ff;stroke:none}
+.swallow .wing{transform-origin:32px 25px;animation:beat 3.6s linear infinite}
+.swallow .far-wing{transform-origin:32px 25px;animation:far-beat 3.6s linear infinite}
+.swallow:nth-child(2) path{animation-delay:-1.4s;animation-duration:3.3s}
+.swallow:nth-child(3) path{animation-delay:-2.3s;animation-duration:4.1s}
+@keyframes cross-sky{
+  0%{transform:translate(14%,21%);opacity:0}
+  12%{opacity:1}
+  30%{transform:translate(30%,15%)}
+  53%{transform:translate(42%,12%)}
+  72%{transform:translate(51%,14%);opacity:1}
+  94%,100%{transform:translate(61%,6%);opacity:0}
+}
+@keyframes bank{
+  from{transform:rotate(-7deg) translateY(-9%)}
+  62%{transform:rotate(8deg) translateY(12%)}
+  to{transform:rotate(0deg) translateY(14%)}
+}
+@keyframes beat{
+  0%,23%,100%{transform:skewX(0) scaleY(1)}
+  5%,15%{transform:skewX(13deg) scaleY(-.53)}
+  10%,20%{transform:skewX(-7deg) scaleY(1.14)}
+  64%{transform:skewX(6deg) scaleY(.76)}
+}
+@keyframes far-beat{
+  0%,23%,100%{transform:scaleY(1)}
+  5%,15%{transform:scaleY(-.38)}
+  10%,20%{transform:scaleY(1.1)}
+  64%{transform:scaleY(.82)}
+}
+.meteors{display:none}
+[data-sky=night] .meteors{display:block}
+.meteors i{position:absolute;left:53%;top:10%;width:clamp(66px,9vw,190px);height:1.5px;
+  rotate:-28deg;transform-origin:left center;opacity:0;
+  background:linear-gradient(90deg,#fff,#a7d9ff99 30%,transparent);filter:drop-shadow(0 0 4px #7cc1ff);
+  animation:shoot 12s .85s infinite}
+.meteors i:before{content:"";position:absolute;top:50%;translate:0 -50%;width:3px;height:3px;background:white;border-radius:50%;box-shadow:0 0 6px 1px #94d9ff}
+.meteors i:nth-child(2){left:101%;top:16%;rotate:-34deg;animation-delay:5.35s}
+.meteors i:nth-child(3){left:32%;top:2%;width:clamp(54px,6vw,110px);rotate:-20deg;animation-delay:9s}
+@keyframes shoot{
+  0%{transform:translateX(60%) scaleX(.1);opacity:0}
+  2%{opacity:1}
+  6%{transform:translateX(-116%) scaleX(1);opacity:.9}
+  9%,100%{transform:translateX(-196%) scaleX(.05);opacity:0}
+}
+@media (max-width:760px) and (max-aspect-ratio:3/4),(max-width:549px){
+  .flock{--span:27px;--flight:13s;--delay:-6.3s;animation-name:cross-mobile}
+  .meteors i:first-child{left:95%;top:16%}
+  .meteors i:nth-child(2){left:101%;top:44%}
+  .meteors i:nth-child(3){left:47%;top:54%}
+}
+@keyframes cross-mobile{
+  0%{transform:translate(-18%,37%);opacity:0}
+  12%{opacity:1}
+  46%{transform:translate(15%,24%)}
+  68%{opacity:1}
+  100%{transform:translate(46%,12%);opacity:0}
+}
+.sky.paused *,.sky.paused :after{animation-play-state:paused!important}
+
+/* A stable hit area around each object also gives touch users room to tap. */
+.desk-hint,.desk-note{position:absolute;top:4.5%;left:4.5%;background:color-mix(in srgb,var(--paper) 94%,transparent);
+  border:1px solid var(--line);box-shadow:0 4px 24px #06295021;backdrop-filter:blur(14px)}
+.desk-hint{border-radius:2rem;padding:.45em 1em;line-height:1.3;font-size:clamp(.8rem,3cqw,.925rem);font-weight:700}
+.desk-note{display:flex;align-items:center;justify-content:space-between;gap:.5em;right:4.5%;border-radius:1rem;
+  font-size:clamp(.9rem,3.5cqw,1.05rem);line-height:1.4;letter-spacing:-.015em;padding:.85em .6em .85em 1.15em;animation:show-note .22s ease-out}
+.desk-note button{background:var(--tint);width:40px;height:40px}
+.desk-note button:hover{background:var(--weak);color:var(--blue)}
+.desk-note svg{width:18px;height:18px}
+.announcement{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.pin{position:absolute;display:grid;place-items:center;translate:-50% -50%;min-width:44px;min-height:44px;outline-offset:-3px;border-radius:50%}
+.pin.laptop{left:42%;top:56%;width:25%;height:24%;rotate:-6deg}
+.pin.headphones{left:18%;top:70%;width:22%;height:16%}
+.pin.volleyball{left:68.5%;top:56%;width:15.5%;height:19.5%}
+.pin span{position:relative;background:#fff;color:#095ee4;width:clamp(29px,7.4cqw,38px);aspect-ratio:1;border-radius:50%;
+  box-shadow:0 0 0 5px #ffffff50,0 4px 16px #07163250;transition:transform .25s,color .25s,background-color .25s}
+.pin span:before,.pin span:after{content:"";position:absolute;top:50%;left:50%;translate:-50% -50%;width:42%;height:2px;background:currentColor;border-radius:3px}
+.pin span:after{rotate:90deg}
+.pin:before{content:"";position:absolute;width:clamp(29px,7.4cqw,38px);aspect-ratio:1;box-shadow:0 0 0 1.5px #ffffffbf;border-radius:50%;animation:ripple 3.2s ease-out infinite}
+.pin.headphones:before{animation-delay:-2.3s}
+.pin.volleyball:before{animation-delay:-1.3s}
+.pin:focus-visible{outline:none}
+.pin:focus-visible span{outline:3px solid #05215c;outline-offset:4px;box-shadow:0 0 0 8px white}
+.pin[aria-expanded=true] span{background:#095ee4;color:#fff;transform:rotate(45deg)}
+.pin[aria-expanded=true]:before{display:none}
+@media(hover:hover){
+  .pin:hover span{scale:1.12}
+  .pin:hover:after,.pin:focus-visible:after{
+    content:attr(aria-label);position:absolute;bottom:calc(50% + 28px);font-size:13px;
+    border-radius:.65rem;padding:.38rem .65rem;background:#0b182e;color:#fff;font-weight:bold;line-height:1.3
+  }
+  .desk:has(.pin[aria-expanded=true]) .pin:after{display:none}
+}
+@container (max-width:370px){
+  .desk-note{padding:.55rem .35rem .55rem .7rem;gap:.25rem;line-height:1.3;font-size:.84rem}
+  .desk-note button{width:34px;height:34px}
+}
+@keyframes ripple{0%,20%{transform:scale(1.25);opacity:0}25%{opacity:.8}67%,100%{transform:scale(1.88);opacity:0}}
+@keyframes show-note{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* Keep the original hover, active and focus treatments independent of pointer motion. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .hero .btn,.social a,.tools .glass:not(.burger){
+    translate:0 0;transition:translate .38s cubic-bezier(.19,1.4,.35,1),transform .25s,box-shadow .25s,background .25s,color .25s
+  }
+  .hero .btn:hover,.social a:hover,.tools .glass:not(.burger):hover{
+    translate:var(--pull-x,0px) var(--pull-y,0px);transition:translate .14s ease-out,transform .25s,box-shadow .25s,background .25s,color .25s
+  }
+}
